@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Premium developer portfolio of Chaitanya Alubilli, a high-performance Full Stack Web Developer. Specializing in Node.js, React, Next.js, and clean architecture.">
+  <title>Chaitanya Alubilli | Full Stack Developer</title>
+  
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Custom Trailing Cursor -->
+  <div class="cursor cursor-outer" id="cursor-outer"></div>
+  <div class="cursor cursor-inner" id="cursor-inner"></div>
+
+  <!-- Interactive Particle Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Glowing background blobs -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <!-- Theme Accent Customizer -->
+  <div class="theme-customizer" id="theme-customizer">
+    <button class="theme-trigger" aria-label="Open theme customization panel" id="theme-trigger">
+      <i class="fa-solid fa-palette"></i>
+    </button>
+    <div class="theme-panel" id="theme-panel">
+      <h3>Customize Accent</h3>
+      <div class="accent-swatches">
+        <button class="swatch active" data-accent="purple" style="--swatch-color: #a855f7;" aria-label="Cyber Purple"></button>
+        <button class="swatch" data-accent="emerald" style="--swatch-color: #10b981;" aria-label="Emerald Neon"></button>
+        <button class="swatch" data-accent="cyan" style="--swatch-color: #06b6d4;" aria-label="Electric Cyan"></button>
+        <button class="swatch" data-accent="rose" style="--swatch-color: #f43f5e;" aria-label="Sunset Rose"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glassmorphic Header -->
+  <header class="main-header" id="main-header">
+    <div class="header-container container">
+      <a href="#hero" class="logo magnetic" data-strength="15">
+        <span class="logo-symbol">&lt;</span>C<span class="logo-accent">A</span><span class="logo-symbol"> /&gt;</span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link magnetic" data-strength="10">About</a></li>
+          <li><a href="#skills" class="nav-link magnetic" data-strength="10">Skills</a></li>
+          <li><a href="#projects" class="nav-link magnetic" data-strength="10">Projects</a></li>
+          <li><a href="#experience" class="nav-link magnetic" data-strength="10">Experience</a></li>
+          <li><a href="#contact" class="nav-link magnetic" data-strength="10">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#" class="btn btn-outline btn-sm magnetic resume-btn" id="resume-link" data-strength="15" target="_blank">
+          <span>Resume</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+        <button class="mobile-toggle" aria-label="Toggle navigation menu" id="mobile-toggle">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="hero-grid-bg"></div>
+      <div class="container hero-container">
+        <div class="hero-content scroll-reveal">
+          <div class="hero-badge-wrapper">
+            <span class="hero-badge"><span class="badge-dot"></span> Available for Projects</span>
+          </div>
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text" id="hero-name">Chaitanya Alubilli</span>
+          </h1>
+          <h2 class="hero-subtitle">
+            I am a <span class="typewriter" id="typewriter">Full Stack Web Developer</span><span class="cursor-blink">|</span>
+          </h2>
+          <p class="hero-lead" id="hero-lead-text">
+            Crafting professional, high-performance web applications with stunning visual aesthetics and flawless animations.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary magnetic" data-strength="15">
+              <span>View My Work</span> <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#contact" class="btn btn-secondary magnetic" data-strength="15">
+              <span>Let's Talk</span>
+            </a>
+          </div>
+
+          <div class="hero-socials" id="hero-socials">
+            <!-- Populated via config.js -->
+          </div>
+        </div>
+
+        <div class="hero-visual scroll-reveal delay-200">
+          <div class="visual-blob-container">
+            <div class="visual-blob"></div>
+            <div class="visual-card visual-card-1">
+              <i class="fa-brands fa-react react-spin"></i>
+              <div>
+                <h4>Frontend Engine</h4>
+                <p>Next.js, TypeScript</p>
+              </div>
+            </div>
+            <div class="visual-card visual-card-2">
+              <i class="fa-solid fa-server"></i>
+              <div>
+                <h4>Scalable Backend</h4>
+                <p>Node.js, PostgreSQL</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <a href="#about" class="scroll-indicator magnetic" data-strength="15" aria-label="Scroll to about section">
+        <span class="mouse">
+          <span class="wheel"></span>
+        </span>
+        <span class="label">Scroll Down</span>
+      </a>
+    </section>
+
+    <!-- ABOUT SECTION with Custom Developer Console -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <span class="sub-heading">Introduction</span>
+          <h2 class="section-title">About Me</h2>
+          <div class="heading-line"></div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-info scroll-reveal">
+            <h3 class="about-welcome">Building high-impact digital products.</h3>
+            <p class="about-text" id="about-bio-text">
+              <!-- Loaded from config.js -->
+            </p>
+            
+            <div class="stats-grid">
+              <div class="stat-card scroll-reveal delay-100">
+                <span class="stat-number">5+</span>
+                <span class="stat-label">Years Experience</span>
+              </div>
+              <div class="stat-card scroll-reveal delay-200">
+                <span class="stat-number">40+</span>
+                <span class="stat-label">Projects Completed</span>
+              </div>
+              <div class="stat-card scroll-reveal delay-300">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Client Satisfaction</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Developer Console -->
+          <div class="about-console scroll-reveal delay-200">
+            <div class="console-header">
+              <div class="console-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="console-title">chaitanya@developer-terminal: ~</span>
+            </div>
+            <div class="console-body" id="console-body">
+              <div class="console-line">
+                <span class="prompt">chaitanya@portfolio:~$</span> <span class="typed-command">cat welcome.txt</span>
+              </div>
+              <div class="console-output">
+                Welcome to my interactive CLI portfolio. Type "help" to see available commands or click the options below.
+              </div>
+              <div class="console-line command-history">
+                <!-- Executed command history will append here -->
+              </div>
+              <div class="console-input-line">
+                <span class="prompt">chaitanya@portfolio:~$</span>
+                <input type="text" class="console-input" id="console-input" autofocus autocomplete="off" placeholder="Type help..." aria-label="Terminal input">
+              </div>
+            </div>
+            <div class="console-shortcuts">
+              <button class="terminal-shortcut" data-cmd="skills">skills</button>
+              <button class="terminal-shortcut" data-cmd="projects">projects</button>
+              <button class="terminal-shortcut" data-cmd="contact">contact</button>
+              <button class="terminal-shortcut" data-cmd="clear">clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS MATRIX -->
+    <section class="skills-section" id="skills">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <span class="sub-heading">Capabilities</span>
+          <h2 class="section-title">Technical Expertise</h2>
+          <div class="heading-line"></div>
+        </div>
+
+        <div class="skills-container" id="skills-grid">
+          <!-- Loaded from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION with tilt cards & categorization -->
+    <section class="projects-section" id="projects">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <span class="sub-heading">My Creations</span>
+          <h2 class="section-title">Featured Work</h2>
+          <div class="heading-line"></div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="project-filters scroll-reveal">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+          <button class="filter-btn" data-filter="frontend">Frontend</button>
+          <button class="filter-btn" data-filter="backend">Backend</button>
+          <button class="filter-btn" data-filter="utilities">Utilities</button>
+        </div>
+
+        <!-- Dynamic Grid -->
+        <div class="projects-grid" id="projects-grid">
+          <!-- Dynamically populated via config.js and script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCES TIMELINE -->
+    <section class="experience-section" id="experience">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <span class="sub-heading">My Journey</span>
+          <h2 class="section-title">Work Experience</h2>
+          <div class="heading-line"></div>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <!-- Populated from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT PANEL -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <span class="sub-heading">Get In Touch</span>
+          <h2 class="section-title">Connect With Me</h2>
+          <div class="heading-line"></div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info scroll-reveal">
+            <h3>Let's build something extraordinary together</h3>
+            <p>
+              I am open to contract opportunities, freelance gigs, full-time positions, or just talking about complex engineering architectures. Shoot me a message and I'll get back to you within 24 hours.
+            </p>
+            
+            <div class="contact-methods">
+              <a href="mailto:chaitanya.alubilli@example.com" class="method-card magnetic scroll-reveal delay-100" id="contact-email-card" data-strength="10">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                  <h4>Email Me</h4>
+                  <span id="contact-email-val">chaitanya.alubilli@example.com</span>
+                </div>
+              </a>
+              <div class="method-card scroll-reveal delay-200">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                  <h4>Location</h4>
+                  <span>India</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-socials" id="contact-socials">
+              <!-- Loaded from config.js -->
+            </div>
+          </div>
+
+          <!-- Contact Form Panel -->
+          <div class="contact-form-wrapper scroll-reveal delay-200">
+            <form class="contact-form" id="contact-form">
+              <div class="form-row">
+                <div class="input-group">
+                  <input type="text" id="form-name" required placeholder=" ">
+                  <label for="form-name">Name</label>
+                  <span class="focus-line"></span>
+                </div>
+                <div class="input-group">
+                  <input type="email" id="form-email" required placeholder=" ">
+                  <label for="form-email">Email</label>
+                  <span class="focus-line"></span>
+                </div>
+              </div>
+              <div class="input-group">
+                <input type="text" id="form-subject" required placeholder=" ">
+                <label for="form-subject">Subject</label>
+                <span class="focus-line"></span>
+              </div>
+              <div class="input-group">
+                <textarea id="form-message" required placeholder=" " rows="5"></textarea>
+                <label for="form-message">Message</label>
+                <span class="focus-line"></span>
+              </div>
+              
+              <button type="submit" class="btn btn-primary magnetic submit-btn" data-strength="10">
+                <span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>
+              </button>
+              
+              <div class="form-feedback" id="form-feedback"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container footer-container">
+      <p>&copy; <span id="footer-year">2026</span> Chaitanya Alubilli. All Rights Reserved.</p>
+      <div class="footer-links">
+        <a href="#hero" class="magnetic" data-strength="10">Back to Top <i class="fa-solid fa-arrow-up"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Include Config first, then Logic -->
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
