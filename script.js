@@ -1,12 +1,12 @@
 /* ==========================================================================
    PORTFOLIO INTERACTIVITY ENGINE
    Owner: Chaitanya Alubilli
+   Role: Principal Engineer & Tech Lead
    Features: Trailing Cursor, Particles Canvas, CLI Terminal, 3D Tilts,
-             Magnetic Targets, Dynamic Section Observer, Active Theme Swaps
+             Magnetic Targets, Post-Mortems, Theme Switcher
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Verify configuration loaded
   if (typeof CONFIG === "undefined") {
     console.error("Configuration file 'config.js' failed to load.");
     return;
@@ -70,40 +70,75 @@ function initDataBinding() {
   if (heroSocials) heroSocials.innerHTML = socialHtml;
   if (contactSocials) contactSocials.innerHTML = socialHtml;
 
-  // Populate technical skills matrix
-  const skillsGrid = document.getElementById("skills-grid");
-  if (skillsGrid) {
-    let skillsHtml = "";
-    CONFIG.skills.forEach((cat, idx) => {
-      skillsHtml += `
-        <div class="skill-category scroll-reveal delay-${(idx + 1) * 100}">
-          <h3>${cat.name}</h3>
-          <div class="skill-list">
+  // Populate Impact Metrics List
+  const statsGrid = document.getElementById("stats-grid");
+  if (statsGrid && p.impactMetrics) {
+    let statsHtml = "";
+    p.impactMetrics.forEach(metric => {
+      statsHtml += `
+        <div class="stat-card scroll-reveal">
+          <span class="stat-number">${metric.value}</span>
+          <span class="stat-label">${metric.label}</span>
+          <span class="stat-desc">${metric.details}</span>
+        </div>
       `;
-      cat.items.forEach(skill => {
-        skillsHtml += `
-          <div class="skill-item">
-            <div class="skill-name-wrapper">
-              <span class="skill-name">${skill.name}</span>
-              <span class="skill-percentage">${skill.level}%</span>
+    });
+    statsGrid.innerHTML = statsHtml;
+  }
+
+  // Populate Technical Decisions
+  const decisionsGrid = document.getElementById("decisions-grid");
+  if (decisionsGrid && CONFIG.engineeringDecisions) {
+    let decisionsHtml = "";
+    CONFIG.engineeringDecisions.forEach((cat, idx) => {
+      decisionsHtml += `
+        <div class="decision-category scroll-reveal delay-${(idx + 1) * 100}">
+          <h3>${cat.category}</h3>
+          <div class="decision-list">
+      `;
+      cat.decisions.forEach(dec => {
+        decisionsHtml += `
+          <div class="decision-item">
+            <div class="decision-tech-header">
+              <span class="decision-tech">${dec.tech}</span>
+              <span class="decision-choice">${dec.choice}</span>
             </div>
-            <div class="skill-bar-bg">
-              <div class="skill-bar-fill" data-level="${skill.level}"></div>
+            <p class="decision-why">${dec.why}</p>
+            <div class="decision-impact">
+              <i class="fa-solid fa-chart-line"></i> <span>Impact: ${dec.impact}</span>
             </div>
           </div>
         `;
       });
-      skillsHtml += `
+      decisionsHtml += `
           </div>
         </div>
       `;
     });
-    skillsGrid.innerHTML = skillsHtml;
+    decisionsGrid.innerHTML = decisionsHtml;
+  }
+
+  // Populate Leadership Philosophy Panel
+  const leadershipGrid = document.getElementById("leadership-grid");
+  if (leadershipGrid && CONFIG.leadership) {
+    let leadershipHtml = "";
+    CONFIG.leadership.forEach((lead, idx) => {
+      leadershipHtml += `
+        <div class="leadership-card scroll-reveal delay-${(idx + 1) * 100}">
+          <h3>${lead.title}</h3>
+          <p class="leadership-philosophy">${lead.philosophy}</p>
+          <div class="leadership-impact">
+            <i class="fa-solid fa-arrow-trend-up"></i> <strong>Impact:</strong> ${lead.impact}
+          </div>
+        </div>
+      `;
+    });
+    leadershipGrid.innerHTML = leadershipHtml;
   }
 
   // Populate dynamic experiences timeline
   const timelineContainer = document.getElementById("timeline");
-  if (timelineContainer) {
+  if (timelineContainer && CONFIG.timeline) {
     let timelineHtml = "";
     CONFIG.timeline.forEach((item, idx) => {
       timelineHtml += `
@@ -123,7 +158,7 @@ function initDataBinding() {
     timelineContainer.innerHTML = timelineHtml;
   }
 
-  // Populate dynamic projects grid (runs filterProject('all') at start)
+  // Render initial project sets
   filterProjects("all");
 }
 
@@ -167,13 +202,11 @@ function initThemeSwitcher() {
       
       const theme = swatch.getAttribute("data-accent");
       document.documentElement.setAttribute("data-theme", theme);
-      
-      // Save user selection to local storage
       localStorage.setItem("portfolio-accent", theme);
     });
   });
 
-  // Apply saved theme color settings
+  // Apply saved theme settings
   const savedTheme = localStorage.getItem("portfolio-accent");
   if (savedTheme) {
     const matchingSwatch = document.querySelector(`.swatch[data-accent="${savedTheme}"]`);
@@ -198,7 +231,6 @@ function initMobileMenu() {
     navMenu.classList.toggle("open");
   });
 
-  // Close menu when links are clicked
   navLinks.forEach(link => {
     link.addEventListener("click", () => {
       mobileToggle.classList.remove("open");
@@ -225,7 +257,6 @@ function initCustomCursor() {
     mouseX = e.clientX;
     mouseY = e.clientY;
     
-    // Direct position on the inner dot
     inner.style.left = `${mouseX}px`;
     inner.style.top = `${mouseY}px`;
     
@@ -238,7 +269,6 @@ function initCustomCursor() {
       const dx = mouseX - cursorX;
       const dy = mouseY - cursorY;
       
-      // Delay strength coefficient (0.15 gives a modern, elastic float)
       cursorX += dx * 0.15;
       cursorY += dy * 0.15;
       
@@ -249,7 +279,6 @@ function initCustomCursor() {
   }
   updateCursor();
 
-  // Show cursor on mouse movement
   document.addEventListener("mouseenter", () => {
     outer.style.opacity = 1;
     inner.style.opacity = 1;
@@ -261,23 +290,28 @@ function initCustomCursor() {
   });
 
   // Scale cursor actions on hovering interactive points
-  const interactiveTargets = "a, button, input, textarea, .terminal-shortcut, .swatch, .project-card, .method-card, .stat-card";
+  const interactiveTargets = "a, button, input, textarea, .terminal-shortcut, .swatch, .project-card, .method-card, .stat-card, .postmortem-toggle";
   
   function addHoverEvents() {
     const targets = document.querySelectorAll(interactiveTargets);
     targets.forEach(target => {
-      target.addEventListener("mouseenter", () => {
-        document.body.classList.add("cursor-hover");
-      });
-      target.addEventListener("mouseleave", () => {
-        document.body.classList.remove("cursor-hover");
-      });
+      // Avoid duplicate binding
+      target.removeEventListener("mouseenter", handleMouseEnter);
+      target.removeEventListener("mouseleave", handleMouseLeave);
+      target.addEventListener("mouseenter", handleMouseEnter);
+      target.addEventListener("mouseleave", handleMouseLeave);
     });
+  }
+
+  function handleMouseEnter() {
+    document.body.classList.add("cursor-hover");
+  }
+
+  function handleMouseLeave() {
+    document.body.classList.remove("cursor-hover");
   }
   
   addHoverEvents();
-
-  // Re-run setup whenever dynamic lists re-load
   window.refreshCursorHooks = addHoverEvents;
 }
 
@@ -292,14 +326,12 @@ function initParticleCanvas() {
   let particles = [];
   let mouse = { x: null, y: null, radius: 150 };
 
-  // Set sizing
   function resizeCanvas() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     initParticles();
   }
 
-  // Particle Blueprint
   class Particle {
     constructor() {
       this.x = Math.random() * canvas.width;
@@ -314,11 +346,9 @@ function initParticleCanvas() {
       this.x += this.speedX;
       this.y += this.speedY;
 
-      // Bounce bounds
       if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
       if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
 
-      // Interactive mouse attraction/repel
       if (mouse.x != null && mouse.y != null) {
         const dx = mouse.x - this.x;
         const dy = mouse.y - this.y;
@@ -326,7 +356,6 @@ function initParticleCanvas() {
         
         if (distance < mouse.radius) {
           const force = (mouse.radius - distance) / mouse.radius;
-          // Slowly push particles away from pointer
           this.x -= dx / distance * force * 1.2;
           this.y -= dy / distance * force * 1.2;
         }
@@ -334,7 +363,6 @@ function initParticleCanvas() {
     }
 
     draw() {
-      // Dynamic accent color translation
       const accentRGB = getComputedStyle(document.documentElement).getPropertyValue('--accent-color-rgb').trim();
       ctx.fillStyle = `rgba(${accentRGB}, ${this.alpha})`;
       ctx.beginPath();
@@ -387,10 +415,8 @@ function initParticleCanvas() {
     requestAnimationFrame(animate);
   }
 
-  // Hook resize events
   window.addEventListener("resize", resizeCanvas);
   
-  // Track cursor coordinates
   document.addEventListener("mousemove", (e) => {
     mouse.x = e.clientX;
     mouse.y = e.clientY;
@@ -414,9 +440,9 @@ function initTypewriter() {
 
   const phraseList = [
     CONFIG.profile.title,
-    CONFIG.profile.subTitle,
-    "Problem Solver & Tech Architect",
-    "Creative Interactive Designer"
+    "Systems Architect & R&D Lead",
+    "High-Scale Infrastructure Designer",
+    "Developer Mentor & Leader"
   ];
 
   let phraseIdx = 0;
@@ -425,26 +451,24 @@ function initTypewriter() {
 
   function handleTick() {
     const currentText = phraseList[phraseIdx];
-    let speed = 100; // Normal typing rate
+    let speed = 100;
 
     if (isDeleting) {
       textEl.textContent = currentText.substring(0, charIdx - 1);
       charIdx--;
-      speed = 40; // Deleting rate speeds up
+      speed = 30;
     } else {
       textEl.textContent = currentText.substring(0, charIdx + 1);
       charIdx++;
     }
 
-    // Checking word boundary states
     if (!isDeleting && charIdx === currentText.length) {
-      // Pause at full word width
-      speed = 2200;
+      speed = 2500;
       isDeleting = true;
     } else if (isDeleting && charIdx === 0) {
       isDeleting = false;
       phraseIdx = (phraseIdx + 1) % phraseList.length;
-      speed = 500; // Pause before typing next word
+      speed = 400;
     }
 
     setTimeout(handleTick, speed);
@@ -454,14 +478,13 @@ function initTypewriter() {
 }
 
 /* ==========================================================================
-   7. SCROLL INTERSECTION ANIMATION & MENU TRACKING
+   7. SCROLL INTERSECTION ANIMATION & NAVIGATION FOCUS
    ========================================================================== */
 function initScrollAnimations() {
   const navHeader = document.getElementById("main-header");
   const navLinks = document.querySelectorAll(".nav-link");
   const sections = document.querySelectorAll("section");
 
-  // Sticky header trigger
   window.addEventListener("scroll", () => {
     if (window.scrollY > 50) {
       navHeader.classList.add("scrolled");
@@ -469,11 +492,9 @@ function initScrollAnimations() {
       navHeader.classList.remove("scrolled");
     }
     
-    // Header navigation active element syncing
     let currentActive = "";
     sections.forEach(section => {
       const sectionTop = section.offsetTop;
-      const sectionHeight = section.clientHeight;
       if (window.scrollY >= (sectionTop - 250)) {
         currentActive = section.getAttribute("id");
       }
@@ -487,26 +508,17 @@ function initScrollAnimations() {
     });
   });
 
-  // Reveal elements on scroll observer
   const revealElements = document.querySelectorAll(".scroll-reveal");
   const observerOptions = {
     root: null,
-    threshold: 0.1,
-    rootMargin: "0px 0px -50px 0px"
+    threshold: 0.08,
+    rootMargin: "0px 0px -40px 0px"
   };
 
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add("revealed");
-        
-        // Custom animation triggers if the container is skills category
-        const skillBars = entry.target.querySelectorAll(".skill-bar-fill");
-        skillBars.forEach(bar => {
-          const level = bar.getAttribute("data-level");
-          bar.style.width = `${level}%`;
-        });
-
         observer.unobserve(entry.target);
       }
     });
@@ -525,43 +537,55 @@ function initTerminal() {
 
   if (!consoleBody || !input) return;
 
-  // Custom CLI Command Registry
   const commands = {
-    help: () => `Available commands:
-  - about    : Read detailed information about my developer background.
-  - skills   : Print key developer capabilities.
-  - projects : Print summary list of featured work.
-  - contact  : Retrieve contact handles.
-  - clear    : Clear terminal text contents.`,
+    help: () => `Available engineering commands:
+  - metrics    : Retrieve system scale & performance metrics.
+  - decisions  : Print technology architecture trade-offs.
+  - leadership : Review engineering leadership and mentorship styles.
+  - projects   : Generate complete catalog of built infrastructure.
+  - contact    : Return secure connection endpoints.
+  - clear      : Clear output diagnostics log buffer.`,
     
-    about: () => CONFIG.profile.about,
-    
-    skills: () => {
-      let output = "TECHNICAL EXPERTISE:\n";
-      CONFIG.skills.forEach(cat => {
-        output += `\n[${cat.name}]\n`;
-        cat.items.forEach(skill => {
-          const dots = "•".repeat(Math.round(skill.level / 10));
-          const spaces = " ".repeat(10 - dots.length);
-          output += ` - ${skill.name.padEnd(22)}: [${dots}${spaces}] ${skill.level}%\n`;
+    metrics: () => {
+      let output = "SYSTEM SCALE & PERFORMANCE METRICS:\n";
+      CONFIG.profile.impactMetrics.forEach(m => {
+        output += `\n* [${m.label}] -> ${m.value}\n  - ${m.details}\n`;
+      });
+      return output;
+    },
+
+    decisions: () => {
+      let output = "ARCHITECTURAL DECISIONS & TRADE-OFFS:\n";
+      CONFIG.engineeringDecisions.forEach(cat => {
+        output += `\n[${cat.category}]\n`;
+        cat.decisions.forEach(dec => {
+          output += ` - TechChoice : ${dec.tech} (${dec.choice})\n   Rationale  : ${dec.why}\n   Impact     : ${dec.impact}\n\n`;
         });
       });
       return output;
     },
 
-    projects: () => {
-      let output = "FEATURED PROJECTS:\n";
-      CONFIG.projects.forEach(p => {
-        output += `\n* ${p.title} (${p.category.toUpperCase()})\n  Desc: ${p.description}\n  Tags: ${p.tags.join(", ")}\n`;
+    leadership: () => {
+      let output = "ENGINEERING LEADERSHIP PRINCIPLES:\n";
+      CONFIG.leadership.forEach(lead => {
+        output += `\n• ${lead.title.toUpperCase()}\n  Framework: ${lead.philosophy}\n  Outcome  : ${lead.impact}\n`;
       });
       return output;
     },
 
-    contact: () => `CONNECT CHANNELS:
-  - Email    : ${CONFIG.profile.email}
-  - GitHub   : ${CONFIG.profile.socials.github}
-  - LinkedIn : ${CONFIG.profile.socials.linkedin}
-  - Twitter  : ${CONFIG.profile.socials.twitter}`,
+    projects: () => {
+      let output = "INFRASTRUCTURE CATALOG:\n";
+      CONFIG.projects.forEach(p => {
+        output += `\n* ${p.title} (${p.category.toUpperCase()})\n  Overview: ${p.description}\n  Challenge: ${p.postMortem.problem}\n`;
+      });
+      return output;
+    },
+
+    contact: () => `CONNECTION DETAILS:
+  - Secure Email : ${CONFIG.profile.email}
+  - GitHub Link  : ${CONFIG.profile.socials.github}
+  - LinkedIn Link: ${CONFIG.profile.socials.linkedin}
+  - Twitter Link : ${CONFIG.profile.socials.twitter}`,
 
     clear: () => {
       const history = consoleBody.querySelector(".command-history");
@@ -570,7 +594,6 @@ function initTerminal() {
     }
   };
 
-  // Run a terminal script line
   function executeCommand(commandStr) {
     const query = commandStr.trim().toLowerCase();
     let responseText = "";
@@ -584,10 +607,9 @@ function initTerminal() {
       }
       responseText = cmdResponse;
     } else {
-      responseText = `shell: command not found: "${commandStr}". Type "help" for a list of valid commands.`;
+      responseText = `shell: command not found: "${commandStr}". Type "help" for valid diagnostics.`;
     }
 
-    // Append to CLI logs
     const history = consoleBody.querySelector(".command-history");
     if (history) {
       const logDiv = document.createElement("div");
@@ -599,14 +621,10 @@ function initTerminal() {
       history.appendChild(logDiv);
     }
 
-    // Scroll to bottom
     consoleBody.scrollTop = consoleBody.scrollHeight;
-    
-    // Refresh hover tags for cursor hooks
     if (window.refreshCursorHooks) window.refreshCursorHooks();
   }
 
-  // Handle user inputs
   input.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       const value = input.value;
@@ -615,7 +633,6 @@ function initTerminal() {
     }
   });
 
-  // Short click buttons helper
   shortcuts.forEach(btn => {
     btn.addEventListener("click", () => {
       const cmd = btn.getAttribute("data-cmd");
@@ -625,10 +642,9 @@ function initTerminal() {
 }
 
 /* ==========================================================================
-   9. DYNAMIC PROJECTS GRID RENDERING & 3D TILT CARDS
+   9. DYNAMIC PROJECTS GRID RENDERING & POST-MORTEM ACCORDIONS
    ========================================================================== */
 window.filterProjects = function(category) {
-  // Update button active classes
   const filterBtns = document.querySelectorAll(".filter-btn");
   filterBtns.forEach(btn => {
     btn.classList.remove("active");
@@ -640,7 +656,6 @@ window.filterProjects = function(category) {
   const grid = document.getElementById("projects-grid");
   if (!grid) return;
 
-  // Filter projects by category value
   const list = CONFIG.projects.filter(p => category === "all" || p.category === category);
 
   let gridHtml = "";
@@ -650,6 +665,37 @@ window.filterProjects = function(category) {
     list.forEach((p, idx) => {
       const tagBadges = p.tags.map(t => `<span class="project-tag">${t}</span>`).join("");
       
+      let postMortemSection = "";
+      if (p.postMortem) {
+        postMortemSection = `
+          <div class="postmortem-wrapper">
+            <button class="postmortem-toggle" aria-expanded="false">
+              <span>Technical Post-Mortem</span> <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="postmortem-drawer">
+              <div class="postmortem-content">
+                <div class="postmortem-title-block text-error">
+                  <i class="fa-solid fa-circle-exclamation"></i>
+                  <span>The Hardest Challenge</span>
+                </div>
+                <p class="postmortem-text">
+                  <strong>${p.postMortem.problem}</strong><br>
+                  ${p.postMortem.details}
+                </p>
+                
+                <div class="postmortem-title-block text-success">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <span>Resolution</span>
+                </div>
+                <p class="postmortem-text">
+                  ${p.postMortem.fix}
+                </p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       gridHtml += `
         <div class="project-card-wrapper scroll-reveal revealed">
           <article class="project-card" data-tilt>
@@ -669,6 +715,7 @@ window.filterProjects = function(category) {
               <h3 class="project-title">${p.title}</h3>
               <p class="project-description">${p.description}</p>
             </div>
+            ${postMortemSection}
           </article>
         </div>
       `;
@@ -677,28 +724,67 @@ window.filterProjects = function(category) {
 
   grid.innerHTML = gridHtml;
 
-  // Refresh Tilt hooks & Trailing Cursor pointer classes
+  // Initialize interactive hooks on new elements
   initTiltCards();
+  initPostMortemToggles();
   if (window.refreshCursorHooks) window.refreshCursorHooks();
 };
 
+function initPostMortemToggles() {
+  const toggles = document.querySelectorAll(".postmortem-toggle");
+  
+  toggles.forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isActive = btn.classList.contains("active");
+      const drawer = btn.nextElementSibling;
+
+      // Close all other drawers in the same view context (optional, but cleaner)
+      const allToggles = document.querySelectorAll(".postmortem-toggle");
+      allToggles.forEach(t => {
+        if (t !== btn) {
+          t.classList.remove("active");
+          t.setAttribute("aria-expanded", "false");
+          t.nextElementSibling.style.maxHeight = "0";
+        }
+      });
+
+      if (isActive) {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-expanded", "false");
+        drawer.style.maxHeight = "0";
+      } else {
+        btn.classList.add("active");
+        btn.setAttribute("aria-expanded", "true");
+        drawer.style.maxHeight = `${drawer.scrollHeight}px`;
+      }
+    });
+  });
+}
+
 function initTiltCards() {
   const cards = document.querySelectorAll("[data-tilt]");
-  
+  if (window.matchMedia("(pointer: coarse)").matches) return; // Disable tilts on touchscreens
+
   cards.forEach(card => {
     card.addEventListener("mousemove", (e) => {
+      // Don't tilt if user is hovering the post-mortem drawer
+      if (e.target.closest(".postmortem-wrapper")) {
+        card.style.transform = "rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+        return;
+      }
+
       const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left; // Mouse coordinates relative to card
+      const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       
       const width = rect.width;
       const height = rect.height;
       
-      // Calculate rotation intensities (-12deg to +12deg max)
-      const rotateY = ((x / width) - 0.5) * 16;
-      const rotateX = (((y / height) - 0.5) * -16);
+      const rotateY = ((x / width) - 0.5) * 12;
+      const rotateX = (((y / height) - 0.5) * -12);
       
-      card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
     });
 
     card.addEventListener("mouseleave", () => {
@@ -712,8 +798,6 @@ function initTiltCards() {
    ========================================================================== */
 function initMagneticElements() {
   const elements = document.querySelectorAll(".magnetic");
-
-  // Disable magnetic pulls on touch-based mobile displays
   if (window.matchMedia("(pointer: coarse)").matches) return;
 
   elements.forEach(el => {
@@ -721,14 +805,12 @@ function initMagneticElements() {
       const rect = el.getBoundingClientRect();
       const strength = parseFloat(el.getAttribute("data-strength")) || 15;
       
-      // Target center reference offset
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
       
       const dx = e.clientX - cx;
       const dy = e.clientY - cy;
 
-      // Translate coordinates using distance strengths
       el.style.transform = `translate(${dx / strength * 10}px, ${dy / strength * 10}px)`;
     });
 
@@ -753,24 +835,18 @@ function initContactForm() {
     const submitBtn = form.querySelector(".submit-btn");
     const originalContent = submitBtn.innerHTML;
     
-    // Toggle processing state spinner
     submitBtn.innerHTML = `<span>Processing...</span> <i class="fa-solid fa-spinner fa-spin"></i>`;
     submitBtn.disabled = true;
 
-    // Simulate standard high-end server delivery response latency
     setTimeout(() => {
-      // Revert button
       submitBtn.innerHTML = originalContent;
       submitBtn.disabled = false;
       
-      // Set Success State feedback box
       feedback.textContent = `Thank you! Your message was delivered successfully. I'll get back to you shortly.`;
       feedback.className = "form-feedback success";
       
-      // Wipe input elements
       form.reset();
       
-      // Hide feedback box after standard view threshold
       setTimeout(() => {
         feedback.style.display = "none";
       }, 5000);
@@ -779,7 +855,7 @@ function initContactForm() {
   });
 }
 
-// Hook Project filter actions globally
+// Hook filter selections
 const filters = document.querySelectorAll(".filter-btn");
 filters.forEach(btn => {
   btn.addEventListener("click", () => {

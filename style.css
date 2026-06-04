@@ -1,6 +1,7 @@
 /* ==========================================================================
    PREMIUM PORTFOLIO DESIGN SYSTEM & CSS STYLESHEET
    Owner: Chaitanya Alubilli
+   Role: Principal Engineer & Tech Lead
    Aesthetic: Ultra-modern Dark Mode, Glassmorphism, Neon Accents, Fluid Grid
    ========================================================================== */
 
@@ -937,7 +938,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ==========================================================================
-   ABOUT & INTERACTIVE CLI TERMINAL
+   ABOUT & INTERACTIVE CLI TERMINAL & IMPACT METRICS
    ========================================================================== */
 
 .about-section {
@@ -963,42 +964,51 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 2.5rem;
 }
 
+/* Contextual Impact Metrics Grid styling */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   gap: 1.5rem;
 }
 
 .stat-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
-  padding: 1.5rem 1rem;
+  padding: 1.5rem;
   border-radius: var(--border-radius-md);
-  text-align: center;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
   transition: var(--transition-smooth);
+  backdrop-filter: blur(8px);
 }
 
 .stat-card:hover {
   border-color: var(--accent-color);
   box-shadow: 0 10px 30px var(--accent-glow);
-  transform: translateY(-5px);
+  transform: translateY(-3px);
 }
 
 .stat-number {
   font-family: var(--font-heading);
-  font-size: 2.25rem;
+  font-size: 2rem;
   font-weight: 700;
   color: var(--accent-color);
-  display: block;
-  margin-bottom: 0.25rem;
+  line-height: 1.1;
 }
 
 .stat-label {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
   display: block;
+}
+
+.stat-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.4;
 }
 
 /* Developer Console Component */
@@ -1010,7 +1020,7 @@ h1, h2, h3, h4, h5, h6 {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  height: 380px;
+  height: 420px;
 }
 
 .console-header {
@@ -1050,7 +1060,7 @@ h1, h2, h3, h4, h5, h6 {
   padding: 1.25rem;
   flex-grow: 1;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   overflow-y: auto;
   color: #38bdf8; /* Soft electric blue terminal text */
   display: flex;
@@ -1061,6 +1071,7 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .prompt {
@@ -1128,27 +1139,21 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-@media (max-width: 576px) {
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ==========================================================================
-   SKILLS MATRIX
+   ARCHITECTURAL DECISIONS & TECH CARDS
    ========================================================================== */
 
 .skills-section {
   padding: 100px 0;
 }
 
-.skills-container {
+.decisions-container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
 }
 
-.skill-category {
+.decision-category {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius-md);
@@ -1156,76 +1161,97 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
   backdrop-filter: blur(8px);
   transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
 }
 
-.skill-category:hover {
+.decision-category:hover {
   border-color: var(--accent-color);
   transform: translateY(-5px);
   box-shadow: 0 15px 40px var(--accent-glow);
 }
 
-.skill-category h3 {
+.decision-category h3 {
   font-size: 1.3rem;
-  margin-bottom: 2rem;
   color: var(--text-main);
   border-left: 3px solid var(--accent-color);
   padding-left: 0.75rem;
+  margin-bottom: 0.25rem;
 }
 
-.skill-list {
+.decision-list {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.75rem;
 }
 
-.skill-item {
+.decision-item {
   display: flex;
   flex-direction: column;
+  gap: 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 1.5rem;
+}
+
+.decision-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.decision-tech-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.skill-name-wrapper {
-  display: flex;
-  justify-content: space-between;
+.decision-tech {
+  font-size: 1rem;
+  color: var(--text-main);
+  font-weight: 700;
   font-family: var(--font-heading);
-  font-size: 0.95rem;
 }
 
-.skill-name {
-  color: var(--text-main);
+.decision-choice {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-color);
+  background-color: rgba(var(--accent-color-rgb), 0.1);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid rgba(var(--accent-color-rgb), 0.15);
   font-weight: 500;
 }
 
-.skill-percentage {
-  color: var(--accent-color);
-  font-family: var(--font-mono);
+.decision-why {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.decision-impact {
+  font-size: 0.82rem;
+  color: hsl(162, 84%, 53%); /* Emerald accent for success markers */
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.decision-impact i {
   font-size: 0.85rem;
 }
 
-.skill-bar-bg {
-  width: 100%;
-  height: 6px;
-  background-color: hsla(240, 10%, 20%, 0.5);
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.skill-bar-fill {
-  height: 100%;
-  background: var(--accent-gradient);
-  border-radius: 10px;
-  width: 0;
-  transition: width 1.5s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
 @media (max-width: 992px) {
-  .skills-container {
+  .decisions-container {
     grid-template-columns: 1fr;
   }
 }
 
 /* ==========================================================================
-   PROJECTS MATRIX & FILTERS
+   PROJECTS MATRIX, FILTERS, & TECHNICAL POST-MORTEMS
    ========================================================================== */
 
 .projects-section {
@@ -1371,7 +1397,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .project-info {
-  padding: 2rem;
+  padding: 2rem 2rem 1.25rem;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -1409,14 +1435,144 @@ h1, h2, h3, h4, h5, h6 {
   flex-grow: 1;
 }
 
-.project-footer-links {
-  display: none; /* Only fallback on mobile/no hover */
+/* Post-Mortem Toggle & Drawer Layout styles */
+.postmortem-wrapper {
+  border-top: 1px dashed var(--border-color);
+  padding: 0 2rem 1.5rem;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.postmortem-toggle {
+  width: 100%;
+  background: none;
+  border: none;
+  outline: none;
+  padding: 1rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--accent-color);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: var(--transition-snappy);
+}
+
+.postmortem-toggle i {
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  font-size: 0.8rem;
+}
+
+.postmortem-toggle.active i {
+  transform: rotate(180deg);
+}
+
+.postmortem-drawer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.postmortem-content {
+  padding-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
   gap: 1rem;
-  margin-top: auto;
+}
+
+.postmortem-title-block {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.postmortem-text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  padding-left: 1.35rem;
+}
+
+.text-error {
+  color: #f87171;
+}
+
+.text-success {
+  color: #34d399;
 }
 
 @media (max-width: 992px) {
   .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   LEADERSHIP & MENTORSHIP PHILOSOPHY
+   ========================================================================== */
+
+.leadership-section {
+  padding: 100px 0;
+}
+
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.leadership-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 2.25rem;
+  border-radius: var(--border-radius-md);
+  backdrop-filter: blur(8px);
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.leadership-card:hover {
+  border-color: var(--accent-color);
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px var(--accent-glow);
+}
+
+.leadership-card h3 {
+  font-size: 1.3rem;
+  color: var(--text-main);
+  border-left: 3px solid var(--accent-color);
+  padding-left: 0.75rem;
+}
+
+.leadership-philosophy {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  flex-grow: 1;
+}
+
+.leadership-impact {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-color);
+  background-color: rgba(var(--accent-color-rgb), 0.08);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--border-radius-sm);
+  border: 1px solid rgba(var(--accent-color-rgb), 0.15);
+  line-height: 1.4;
+}
+
+@media (max-width: 992px) {
+  .leadership-grid {
     grid-template-columns: 1fr;
   }
 }
