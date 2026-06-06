@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), sans-serif;
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --color-brand-red: #F53D2D;
+  --color-brand-white: #F9F9F9;
+  --color-brand-black: #111111;
+  --color-brand-gray: #666666;
+}
+
+:root {
+  --background: #F9F9F9;
+  --foreground: #111111;
+  --brand-red: #F53D2D;
+  --brand-white: #F9F9F9;
+  --brand-black: #111111;
+  --brand-gray: #666666;
+}
+
+/* Base style resets and customizations */
+html, body {
+  background-color: var(--brand-white);
+  color: var(--brand-black);
+  font-family: var(--font-sans);
+  scroll-behavior: auto; /* Handled by Lenis smooth scroll */
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Custom selection styling */
+::selection {
+  background-color: var(--brand-red);
+  color: var(--brand-white);
+}
+
+/* Marquee infinite scroll keyframes */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Custom utilities */
+@utility animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+/* Lenis smooth scroll defaults */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Hide scrollbar for clean Awwwards layout */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--brand-white);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brand-gray);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-black);
+}
